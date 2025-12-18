@@ -1,4 +1,4 @@
-let operand1 = "", operator = "", operand2 = "";
+let operand1 = "", operator = "", operand2 = "", justGotResults = false;
 
 const operate = (operand1, operator, operand2) => {
     const num1 = parseFloat(operand1), num2 = parseFloat(operand2);
@@ -23,6 +23,11 @@ const operate = (operand1, operator, operand2) => {
 const calculator = document.getElementById("calculator");
 const results = document.getElementById("results");
 calculator.addEventListener("click", event => {
+    if (justGotResults && event.target.id.length === 2) {
+        operand1 = "";
+        justGotResults = false;
+    }
+
     if (event.target.id === "clear") {
         operand1 = "";
         operator = "";
@@ -46,6 +51,7 @@ calculator.addEventListener("click", event => {
             operand1 = operate(operand1, operator, operand2);
             operator = "";
             operand2 = "";
+            justGotResults = true;
         }
     } else if (event.target.id === "backspace") {
         if (operand2) {
