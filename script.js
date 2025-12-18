@@ -31,8 +31,14 @@ calculator.addEventListener("click", event => {
         return;
     } else if (event.target.id.length === 2) {
         if (operator) {
+            if (operand2 === "0") {
+                operand2 = "";
+            }
             operand2 += event.target.id[1];
         } else {
+            if (operand1 === "0") {
+                operand1 = "";
+            }
             operand1 += event.target.id[1];
         }
     } else if (event.target.id === "equal") {
