@@ -11,7 +11,7 @@ const operate = (operand1, operator, operand2) => {
     } else if (operator === "×") {
         result = num1 * num2;
     } else if (operator === "÷") {
-        if (operand2 === 0) {
+        if (operand2 === "0") {
             return "NaN";
         }
         result = num1 / num2;
@@ -23,15 +23,16 @@ const operate = (operand1, operator, operand2) => {
 const calculator = document.getElementById("calculator");
 const results = document.getElementById("results");
 calculator.addEventListener("click", event => {
-    if (justGotResults && event.target.id.length === 2) {
+    if (justGotResults && event.target.id.length === 2 && operand1 !== "NaN") {
         operand1 = "";
-        justGotResults = false;
     }
+    justGotResults = false;
 
     if (event.target.id === "clear") {
         operand1 = "";
         operator = "";
         operand2 = "";
+        justGotResults = false;
     } else if (operand1 === "NaN") {
         return;
     } else if (event.target.id.length === 2) {
